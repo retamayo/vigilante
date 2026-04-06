@@ -1,6 +1,6 @@
 {
-  "name": "vigilante",
-  "version": "0.2.0",
+  "name": "vigilante-mcp",
+  "version": "0.2.1",
   "description": "Runtime instrumentation that makes any app visible to LLMs via MCP",
   "author": "retamayo",
   "license": "MIT",
@@ -8,6 +8,7 @@
     "type": "git",
     "url": "https://github.com/retamayo/vigilante"
   },
+  "keywords": ["mcp", "debugging", "runtime", "instrumentation", "llm", "tracing", "vigilante"],
   "scripts": {
     "mcp": "node vigilante/server.js"
   },

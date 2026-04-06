@@ -1,0 +1,4 @@
+examples/
+.claude/
+.mcp.json
+.git/

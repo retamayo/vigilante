@@ -50,11 +50,11 @@ Your App --> Adaptor (hooks functions) --> Events File (JSON) --> MCP Server -->
 The Node.js adaptor installs two hooks before your app runs:
 
 | Hook | What it captures |
-|---|---|
+| --- | --- |
 | `Module._load` | Wraps exported functions of user-land modules (`require('./...')`) |
 | `http.createServer` | Intercepts HTTP requests/responses, creates spans per request |
 
-Events go into a ring buffer (max 2000) flushed to a temp file. The MCP server reads it on demand.
+Events go into a ring buffer (keeps the last 2000 events) flushed to a temp file. The MCP server reads it on demand. Queries return up to 500 events at a time.
 
 Sensitive data is automatically redacted — passwords, tokens, secrets, and authorization headers are replaced with `[redacted]` before being written to the event buffer.
 
@@ -67,7 +67,7 @@ Connect any MCP client to `node vigilante/server.js` (stdio transport).
 ### Resources
 
 | URI | Description |
-|---|---|
+| --- | --- |
 | `vigilante://spans` | Summary of all request spans — method, path, status, event count |
 | `vigilante://events` | Full event buffer |
 | `vigilante://context/stack` | Current / last-known call stack |
@@ -79,7 +79,7 @@ Connect any MCP client to `node vigilante/server.js` (stdio transport).
 **`vigilante_query`** — Query runtime events with composable filters:
 
 | Param | Type | Description |
-|---|---|---|
+| --- | --- |---|
 | `question` | string | Natural language filter, or "all" to skip keywords |
 | `spanId` | string | Filter to one request span (e.g. "http-3") |
 | `since` | number | Events after this ID (incremental polling) |
@@ -88,7 +88,7 @@ Connect any MCP client to `node vigilante/server.js` (stdio transport).
 | `dataflow` | string | Trace data flow chain for a key path |
 | `diff` | [string, string] | Compare two spans structurally |
 | `format` | string | `flat` (default) or `tree` (nested call tree) |
-| `limit` | number | Max events (default 50, max 500) |
+| `limit` | number | Max events per query (default 50, max 500) |
 
 ### Example queries
 
